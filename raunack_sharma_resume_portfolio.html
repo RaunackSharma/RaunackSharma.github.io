@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raunack Sharma — HR & Data Analyst</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            surface: {
+              dark: '#09090b',
+              cardDark: '#121215',
+              cardDarkHover: '#18181c',
+              borderDark: '#27272a',
+              light: '#f8fafc',
+              cardLight: '#ffffff',
+              borderLight: '#e2e8f0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Smooth accordion transition */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-icon {
+      transition: transform 0.25s ease;
+    }
+    .accordion-item[data-open="true"] .accordion-icon {
+      transform: rotate(45deg);
+    }
+    /* Subtle card hover glow */
+    .bento-card {
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-zinc-900 dark:bg-[#09090b] dark:text-zinc-100 font-sans antialiased transition-colors duration-200 selection:bg-emerald-500/20 selection:text-emerald-400">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-50 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-[#09090b]/80 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-semibold tracking-tight text-sm sm:text-base flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+        <span>Raunack Sharma</span>
+      </a>
+
+      <nav class="hidden sm:flex items-center gap-6 text-sm text-zinc-600 dark:text-zinc-400">
+        <a href="#about" class="hover:text-zinc-900 dark:hover:text-white transition-colors">About</a>
+        <a href="#experience" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Experience</a>
+        <a href="#projects" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <!-- Dark / Light Mode Toggle -->
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle dark or light mode"
+          class="p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors"
+        >
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          class="sm:hidden p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden sm:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#09090b] px-4 py-3 space-y-2 text-sm">
+      <a href="#about" class="block py-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">About</a>
+      <a href="#experience" class="block py-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Experience</a>
+      <a href="#projects" class="block py-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Projects</a>
+      <a href="#skills" class="block py-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Skills</a>
+      <a href="#contact" class="block py-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Contact</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-16 sm:space-y-20">
+
+    <!-- 1. Bento Hero Section -->
+    <section id="about" class="space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+
+        <!-- Main Intro Card -->
+        <div class="bento-card md:col-span-8 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mb-5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              Chesterfield, NJ 08515
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-zinc-900 dark:text-white">
+              Raunack Sharma
+            </h1>
+            <p class="mt-2 text-sm sm:text-base font-medium text-zinc-600 dark:text-zinc-400">
+              HR &amp; Data Analyst • Workforce Operations • AI Builder
+            </p>
+            <p class="mt-4 text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-300 max-w-2xl">
+              HR and data analyst with 4+ years of experience in HRIS administration, workforce analytics, and AI-assisted reporting. Turning real-time Amazon DSP operational data into daily performance insights with Claude (LLM), SQL, Python, and Tableau.
+            </p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#experience" class="inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-medium bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 hover:opacity-90 transition-opacity">
+              View Experience
+            </a>
+            <a href="#contact" class="inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition-colors">
+              Get in Touch
+            </a>
+          </div>
+        </div>
+
+        <!-- Featured Project Spotlight Card: OPS Brio -->
+        <a href="#projects" class="bento-card md:col-span-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] hover:border-emerald-500/50 p-6 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                Featured • In Progress
+              </span>
+              <svg class="w-4 h-4 text-zinc-400 group-hover:text-emerald-400 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10" />
+              </svg>
+            </div>
+            <h2 class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
+              OPS Brio
+            </h2>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Real-Time Analytics Platform for Amazon DSPs (In Progress)
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-800/80 flex flex-wrap gap-2">
+            <span class="px-2 py-0.5 rounded-md text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Claude LLM</span>
+            <span class="px-2 py-0.5 rounded-md text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">GitHub</span>
+            <span class="px-2 py-0.5 rounded-md text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Real-Time UI</span>
+          </div>
+        </a>
+
+        <!-- Key Metric Tile Cards -->
+        <div class="bento-card md:col-span-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-5 flex flex-col justify-between">
+          <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Experience</span>
+          <div class="mt-2">
+            <div class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">4+</div>
+            <div class="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">Years Exp</div>
+          </div>
+        </div>
+
+        <div class="bento-card md:col-span-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-5 flex flex-col justify-between">
+          <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Daily Scale</span>
+          <div class="mt-2">
+            <div class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">200–300</div>
+            <div class="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">Employees Analyzed Daily</div>
+          </div>
+        </div>
+
+        <div class="bento-card md:col-span-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-5 flex flex-col justify-between">
+          <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Tableau</span>
+          <div class="mt-2">
+            <div class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">5</div>
+            <div class="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">Core Workforce KPIs</div>
+          </div>
+        </div>
+
+        <div class="bento-card md:col-span-3 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-5 flex flex-col justify-between">
+          <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Academic</span>
+          <div class="mt-2">
+            <div class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">3.83/4</div>
+            <div class="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">M.S. GPA</div>
+          </div>
+        </div>
+
+        <!-- Education Tile Cards -->
+        <div class="bento-card md:col-span-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Education</span>
+              <h3 class="mt-1.5 text-base font-semibold text-zinc-900 dark:text-white">
+                Harrisburg University of Science and Technology
+              </h3>
+              <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                M.S. Computation &amp; Applied Mathematics
+              </p>
+            </div>
+            <span class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+              Aug 2024
+            </span>
+          </div>
+          <div class="mt-3 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+            Cumulative GPA: 3.83/4
+          </div>
+        </div>
+
+        <div class="bento-card md:col-span-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Education</span>
+              <h3 class="mt-1.5 text-base font-semibold text-zinc-900 dark:text-white">
+                McNeese State University
+              </h3>
+              <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                B.S. Management (HR Concentration, Entrepreneurship Minor)
+              </p>
+            </div>
+            <span class="shrink-0 text-xs font-medium px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+              May 2021
+            </span>
+          </div>
+          <div class="mt-3 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+            Cumulative GPA: 3.4/4
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. Experience Section (Expandable Accordion Rows) -->
+    <section id="experience" class="space-y-6">
+      <div class="flex items-end justify-between border-b border-zinc-200 dark:border-zinc-800 pb-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">Experience</h2>
+          <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">Click any role to expand details and impact.</p>
+        </div>
+      </div>
+
+      <div class="space-y-3" id="accordionGroup">
+
+        <!-- Role 1: HR Analyst (Open by default) -->
+        <div class="accordion-item rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] overflow-hidden" data-open="true">
+          <button type="button" class="accordion-trigger w-full px-5 sm:px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 min-w-0">
+              <span class="font-semibold text-zinc-900 dark:text-white">Reva Logistics, Inc.</span>
+              <span class="hidden sm:inline text-zinc-400 dark:text-zinc-600">•</span>
+              <span class="text-sm text-zinc-600 dark:text-zinc-300">HR Analyst</span>
+              <span class="text-xs text-zinc-500 dark:text-zinc-500 sm:ml-1">Monmouth Junction, NJ</span>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <span class="hidden md:inline text-xs font-medium text-zinc-500 dark:text-zinc-400">Dec 2022 – Present</span>
+              <span class="w-8 h-8 rounded-full border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-zinc-600 dark:text-zinc-300">
+                <svg class="accordion-icon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                </svg>
+              </span>
+            </div>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-5 sm:px-6 pb-6 pt-1 border-t border-zinc-100 dark:border-zinc-800/70">
+                <p class="md:hidden text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-3 pt-2">Dec 2022 – Present</p>
+                <ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 list-disc pl-5 marker:text-emerald-500">
+                  <li>Built an AI-assisted daily performance workflow using Claude (LLM) to extract, interpret, and structure real-time Amazon DSP data, analyzing the day's performance of 200–300 employees so operations can schedule the strongest drivers for the next day.</li>
+                  <li>Converted raw operational data into structured, decision-ready summaries for management by engineering prompts and optimizing token usage across AI modules.</li>
+                  <li>Gave management visibility into 5 workforce KPIs (headcount, attendance, turnover, overtime, staffing patterns) by building interactive Tableau dashboards with calculated fields and filters.</li>
+                  <li>Produced workforce reporting and trend analysis from structured employee and payroll datasets by writing SQL queries (JOINS, GROUP BY, aggregate functions, WHERE filters).</li>
+                  <li>Automated repetitive data-preparation and reporting tasks by using Python (Pandas) to clean, merge, filter, and aggregate workforce data, handling missing values and removing duplicates.</li>
+                  <li>Identified discrepancies in employee, payroll, and attendance data by reconciling records in Excel (PivotTables, XLOOKUP, SUMIFS, COUNTIFS, data validation).</li>
+                  <li>Surfaced scheduling gaps and guided labor allocation by consolidating attendance, staffing availability, overtime, and route coverage into unified HR and operational indicators.</li>
+                  <li>Kept HRIS data accurate and supported biweekly payroll for 80–100 employees by administering onboarding, job and pay changes, benefits enrollment, and 401(k) data in ADP Workforce Now.</li>
+                  <li>Maintained 100% compliance with local, state, and federal employment requirements by managing confidential employment, medical, 401(k), incident, and workers' compensation files; partnered with recruiters on new-hire paperwork; developed and implemented the company 401(k) plan.</li>
+                  <li>Tracked invoices, overdue payments, and departmental budgets by maintaining financial reports and resolving financial matters with the CPA in QuickBooks.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role 2: HR/Operations Manager -->
+        <div class="accordion-item rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] overflow-hidden" data-open="false">
+          <button type="button" class="accordion-trigger w-full px-5 sm:px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 min-w-0">
+              <span class="font-semibold text-zinc-900 dark:text-white">Reva Logistics, Inc.</span>
+              <span class="hidden sm:inline text-zinc-400 dark:text-zinc-600">•</span>
+              <span class="text-sm text-zinc-600 dark:text-zinc-300">HR/Operations Manager</span>
+              <span class="text-xs text-zinc-500 dark:text-zinc-500 sm:ml-1">Monmouth Junction, NJ</span>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <span class="hidden md:inline text-xs font-medium text-zinc-500 dark:text-zinc-400">Mar 2022 – Dec 2022</span>
+              <span class="w-8 h-8 rounded-full border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-zinc-600 dark:text-zinc-300">
+                <svg class="accordion-icon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                </svg>
+              </span>
+            </div>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-5 sm:px-6 pb-6 pt-1 border-t border-zinc-100 dark:border-zinc-800/70">
+                <p class="md:hidden text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-3 pt-2">Mar 2022 – Dec 2022</p>
+                <ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 list-disc pl-5 marker:text-emerald-500">
+                  <li>Prior role leading HR operations, compliance, payroll administration, and workforce coordination for the Amazon DSP.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role 3: IM Practices, Inc. -->
+        <div class="accordion-item rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] overflow-hidden" data-open="false">
+          <button type="button" class="accordion-trigger w-full px-5 sm:px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 min-w-0">
+              <span class="font-semibold text-zinc-900 dark:text-white">IM Practices, Inc. (dba: Jomsom Staffing)</span>
+              <span class="hidden sm:inline text-zinc-400 dark:text-zinc-600">•</span>
+              <span class="text-sm text-zinc-600 dark:text-zinc-300">Junior Project Manager</span>
+              <span class="text-xs text-zinc-500 dark:text-zinc-500 sm:ml-1">Monmouth Junction, NJ</span>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <span class="hidden md:inline text-xs font-medium text-zinc-500 dark:text-zinc-400">Jul 2021 – Mar 2022</span>
+              <span class="w-8 h-8 rounded-full border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-zinc-600 dark:text-zinc-300">
+                <svg class="accordion-icon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                </svg>
+              </span>
+            </div>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-5 sm:px-6 pb-6 pt-1 border-t border-zinc-100 dark:border-zinc-800/70">
+                <p class="md:hidden text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-3 pt-2">Jul 2021 – Mar 2022</p>
+                <ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 list-disc pl-5 marker:text-emerald-500">
+                  <li>Processed weekly payroll for internal and temporary employees by validating hourly records, tracking employee information, and reconciling timesheet discrepancies.</li>
+                  <li>Retrieved and summarized structured employee, vendor, invoice, and payment data by writing SQL queries (SELECT, WHERE filters, JOINS, GROUP BY, aggregate functions).</li>
+                  <li>Cleaned and organized payroll, vendor, and financial datasets using Python (Pandas) to identify missing or duplicate records and automate repetitive reporting.</li>
+                  <li>Consolidated timesheets, reconciled supplier payments, and monitored client invoices and overdue balances in Excel (formulas, PivotTables, VLOOKUP, SUMIF/SUMIFS, conditional formatting).</li>
+                  <li>Maintained financial records, generated client invoices, monitored accounts receivable/payable, and reconciled payment transactions in QuickBooks.</li>
+                  <li>Tracked vendor onboarding, contract status, required documentation, withholding-account info, and payment activity in Excel and Microsoft Access; coordinated with legal counsel on client-specific contracts.</li>
+                  <li>Delivered customized compliance reports and client deliverables for Reva Logistics in Excel and Word, and standardized onboarding checklists, training manuals, and workflow documentation.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role 4: Home Builders Association SWLA -->
+        <div class="accordion-item rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] overflow-hidden" data-open="false">
+          <button type="button" class="accordion-trigger w-full px-5 sm:px-6 py-5 flex items-center justify-between gap-4 text-left hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 min-w-0">
+              <span class="font-semibold text-zinc-900 dark:text-white">Home Builders Association SWLA</span>
+              <span class="hidden sm:inline text-zinc-400 dark:text-zinc-600">•</span>
+              <span class="text-sm text-zinc-600 dark:text-zinc-300">Intern</span>
+              <span class="text-xs text-zinc-500 dark:text-zinc-500 sm:ml-1">Lake Charles, LA</span>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <span class="hidden md:inline text-xs font-medium text-zinc-500 dark:text-zinc-400">Feb 2020 – Mar 2020</span>
+              <span class="w-8 h-8 rounded-full border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-zinc-600 dark:text-zinc-300">
+                <svg class="accordion-icon w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                </svg>
+              </span>
+            </div>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-5 sm:px-6 pb-6 pt-1 border-t border-zinc-100 dark:border-zinc-800/70">
+                <p class="md:hidden text-xs font-medium text-zinc-500 dark:text-zinc-400 mb-3 pt-2">Feb 2020 – Mar 2020</p>
+                <ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 list-disc pl-5 marker:text-emerald-500">
+                  <li>Organized booths for 300+ builders and associates at the 2020 SWLA Home Show by managing application fees in the system and coordinating booth applications.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. Projects Section -->
+    <section id="projects" class="space-y-6">
+      <div class="border-b border-zinc-200 dark:border-zinc-800 pb-4">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">Projects</h2>
+        <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">Selected technical and data analysis work.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Featured: OPS Brio -->
+        <article class="bento-card md:col-span-3 rounded-2xl border border-emerald-500/30 bg-white dark:bg-[#121215] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-start justify-between gap-6">
+          <div class="space-y-3 max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                Featured
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                In Progress
+              </span>
+            </div>
+            <h3 class="text-xl font-bold text-zinc-900 dark:text-white">OPS Brio</h3>
+            <p class="text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-300">
+              Real-time analytics platform for Amazon DSPs that ingests operational data and presents it through a user-friendly interface. Uses Claude (LLM) to extract and structure incoming data, and GitHub for version control and workflows.
+            </p>
+          </div>
+          <div class="flex flex-wrap sm:flex-col gap-2 shrink-0">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Claude (LLM)</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">GitHub</span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">UI Design</span>
+          </div>
+        </article>
+
+        <!-- Project 2: ASICS Referral Campaign Analysis -->
+        <article class="bento-card md:col-span-3 lg:col-span-1.5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-6 flex flex-col justify-between" style="grid-column: span 1 / span 1;">
+          <div>
+            <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Data Analysis</span>
+            <h3 class="mt-2 text-lg font-semibold text-zinc-900 dark:text-white">
+              ASICS Referral Campaign Analysis
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+              Compared referral and non-referral orders across four countries using lookups and PivotTables to analyze order volume, revenue, and average spend (€45.36 vs. €45.42).
+            </p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="px-2 py-0.5 rounded-md text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Excel</span>
+            <span class="px-2 py-0.5 rounded-md text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">PivotTables</span>
+            <span class="px-2 py-0.5 rounded-md text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Lookups</span>
+          </div>
+        </article>
+
+        <!-- Project 3: SF BART Daily Exits Analysis -->
+        <article class="bento-card md:col-span-2 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">Data Analysis</span>
+            <h3 class="mt-2 text-lg font-semibold text-zinc-900 dark:text-white">
+              SF BART Daily Exits Analysis
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+              Summarized approx. 24.58M passenger exits across 18,250 station-level records for 2021 by creating date and line features; Yellow Line stations accounted for approx. 79% of exits.
+            </p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="px-2 py-0.5 rounded-md text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">18,250 Records</span>
+            <span class="px-2 py-0.5 rounded-md text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Feature Engineering</span>
+            <span class="px-2 py-0.5 rounded-md text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Transit Data</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Technical Skills Section -->
+    <section id="skills" class="space-y-6">
+      <div class="border-b border-zinc-200 dark:border-zinc-800 pb-4">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">Technical Skills</h2>
+        <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">Tools, platforms, and analytical capabilities.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- AI & LLM -->
+        <div class="bento-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-5 sm:p-6">
+          <h3 class="text-sm font-semibold text-zinc-900 dark:text-white mb-3">AI &amp; LLM</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">Claude (Anthropic)</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">Prompt engineering</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">Token-usage optimization</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">LLM-assisted data extraction &amp; summarization</span>
+          </div>
+        </div>
+
+        <!-- Data & Analytics -->
+        <div class="bento-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-5 sm:p-6">
+          <h3 class="text-sm font-semibold text-zinc-900 dark:text-white mb-3">Data &amp; Analytics</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">Real-time data analysis</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">KPI development</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">Data cleansing, validation &amp; reconciliation</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">SQL (JOINS, GROUP BY, aggregate functions)</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">Python (Pandas)</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">R</span>
+          </div>
+        </div>
+
+        <!-- BI & Reporting -->
+        <div class="bento-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-5 sm:p-6">
+          <h3 class="text-sm font-semibold text-zinc-900 dark:text-white mb-3">BI &amp; Reporting</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">Tableau (calculated fields, filters, KPI dashboards)</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">Excel (PivotTables, XLOOKUP/VLOOKUP, SUMIFS, COUNTIFS, data validation)</span>
+          </div>
+        </div>
+
+        <!-- Development Tools -->
+        <div class="bento-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-5 sm:p-6">
+          <h3 class="text-sm font-semibold text-zinc-900 dark:text-white mb-3">Development Tools</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">Git and GitHub (version control)</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">User-interface design</span>
+          </div>
+        </div>
+
+        <!-- HRIS & Systems -->
+        <div class="bento-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-5 sm:p-6">
+          <h3 class="text-sm font-semibold text-zinc-900 dark:text-white mb-3">HRIS &amp; Systems</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">ADP Workforce Now</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">ADP MyKPlan</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">Madison Resources</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">Ease</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">Next Wave payroll</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">QuickBooks</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">Google Workspace</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">Microsoft Office</span>
+          </div>
+        </div>
+
+        <!-- Languages -->
+        <div class="bento-card rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-5 sm:p-6">
+          <h3 class="text-sm font-semibold text-zinc-900 dark:text-white mb-3">Languages</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">English (Fluent)</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">Nepali</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">Hindi</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">Punjabi</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 border border-zinc-200/80 dark:border-zinc-700/60">Urdu</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Contact & Footer Section -->
+    <section id="contact" class="pt-4">
+      <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#121215] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">Contact</h2>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400">
+            Chesterfield, NJ 08515 &nbsp;|&nbsp;
+            <a href="mailto:raunack.sharma12@gmail.com" class="hover:text-zinc-900 dark:hover:text-white underline underline-offset-4">raunack.sharma12@gmail.com</a>
+            &nbsp;|&nbsp;
+            <a href="tel:+16408679267" class="hover:text-zinc-900 dark:hover:text-white">+1 (640) 867-9267</a>
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            id="copyEmailBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 hover:opacity-90 transition-opacity"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copyEmailLabel">Copy Email</span>
+          </button>
+        </div>
+      </div>
+
+      <footer class="mt-8 pb-4 text-center text-xs text-zinc-500 dark:text-zinc-500">
+        © 2026 Raunack Sharma
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    // Dark / Light mode toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when a link is clicked
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Accordion toggle logic (pure vanilla JS)
+    document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.accordion-item');
+        const isOpen = item.getAttribute('data-open') === 'true';
+        item.setAttribute('data-open', String(!isOpen));
+      });
+    });
+
+    // Copy email button using execCommand for iframe compatibility
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyEmailLabel = document.getElementById('copyEmailLabel');
+
+    copyEmailBtn.addEventListener('click', () => {
+      const email = 'raunack.sharma12@gmail.com';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'absolute';
+      tempInput.style.left = '-9999px';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        copyEmailLabel.textContent = 'Copied!';
+        setTimeout(() => {
+          copyEmailLabel.textContent = 'Copy Email';
+        }, 2000);
+      } catch (err) {
+        copyEmailLabel.textContent = email;
+      } finally {
+        document.body.removeChild(tempInput);
+      }
+    });
+  </script>
+</body>
+</html>
