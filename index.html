@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raunack Sharma — HR &amp; Workforce Data Analyst</title>
+  <style>
+    :root {
+      --bg: #0c0608;
+      --bg-elev: rgba(25, 12, 17, 0.80);
+      --bg-chip: rgba(255, 255, 255, 0.055);
+      --border: rgba(244, 162, 124, 0.16);
+      --border-strong: rgba(249, 115, 22, 0.45);
+      --text: #fdf6f3;
+      --text-muted: #c8b2ab;
+      --accent: #f97316;
+      --accent-2: #9f1239;
+      --accent-gold: #fbbf24;
+      --emerald: #34d399;
+      --shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+      --max-w: 1120px;
+      --radius: 18px;
+    }
+
+    body.light {
+      --bg: #fcf8f6;
+      --bg-elev: rgba(255, 255, 255, 0.92);
+      --bg-chip: rgba(136, 19, 55, 0.05);
+      --border: rgba(136, 19, 55, 0.12);
+      --border-strong: rgba(234, 88, 12, 0.42);
+      --text: #1f0d12;
+      --text-muted: #5c434a;
+      --accent: #ea580c;
+      --accent-2: #881337;
+      --accent-gold: #b45309;
+      --emerald: #059669;
+      --shadow: 0 18px 45px rgba(136, 19, 55, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(920px 520px at 14% -6%, rgba(249, 115, 22, 0.18), transparent 62%),
+        radial-gradient(760px 460px at 88% 6%, rgba(159, 18, 57, 0.24), transparent 60%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Sticky Navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 15px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 14px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-chip);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 40px 22px 80px;
+    }
+
+    /* Split Executive Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 40px;
+    }
+
+    .hero-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.34);
+      color: #fdba74;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    body.light .status-pill {
+      background: rgba(136, 19, 55, 0.08);
+      border-color: rgba(136, 19, 55, 0.22);
+      color: var(--accent-2);
+    }
+
+    .status-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.22);
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      font-weight: 600;
+      background: linear-gradient(90deg, #fb923c, #f43f5e, var(--accent-gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 16px;
+    }
+
+    body.light .hero-sub {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 15.5px;
+      max-width: 60ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); opacity: 0.94; }
+
+    .btn-secondary {
+      background: var(--bg-chip);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover { border-color: var(--border-strong); }
+
+    /* Icon-only Action Buttons (LinkedIn, GitHub, Email) */
+    .icon-action {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .icon-action svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .icon-action.copied {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    .copy-tooltip {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .icon-action.copied .copy-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Hero Snapshot Panel */
+    .snapshot {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric {
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .metric-val {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .metric-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .spotlight-box {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.14), rgba(159, 18, 57, 0.20));
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .spotlight-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fdba74;
+      margin-bottom: 6px;
+    }
+
+    body.light .spotlight-label { color: var(--accent-2); }
+
+    .spotlight-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .spotlight-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Section Headings */
+    section { margin-top: 52px; }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .section-head h2 {
+      font-size: 26px;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+
+    /* Timeline Experience */
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+      border-left: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .exp-card {
+      position: relative;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .exp-card:hover { border-color: var(--border-strong); }
+
+    .exp-card::before {
+      content: "";
+      position: absolute;
+      left: -34px;
+      top: 26px;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 0 10px rgba(249, 115, 22, 0.55);
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .exp-company {
+      font-size: 18px;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+    }
+
+    .exp-role {
+      font-size: 14px;
+      color: #fdba74;
+      font-weight: 600;
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    body.light .exp-role { color: var(--accent-2); }
+
+    .present-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--emerald);
+      line-height: 1.4;
+    }
+
+    .present-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--emerald);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+      animation: present-blink 1.8s ease-in-out infinite;
+    }
+
+    @keyframes present-blink {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65);
+      }
+      50% {
+        opacity: 0.45;
+        transform: scale(0.88);
+        box-shadow: 0 0 0 5px rgba(52, 211, 153, 0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .present-dot {
+        animation: none;
+        box-shadow: 0 0 6px rgba(52, 211, 153, 0.6);
+      }
+    }
+
+    .exp-meta {
+      text-align: right;
+      font-size: 13px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .exp-toggle {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .exp-body {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .exp-card.collapsed .exp-body { display: none; }
+
+    .exp-summary {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .exp-highlights {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .exp-highlights strong { color: var(--text); font-weight: 600; }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .project-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .project-card.featured {
+      background: linear-gradient(160deg, rgba(249, 115, 22, 0.12), rgba(159, 18, 57, 0.14) 55%, var(--bg-elev));
+      border-color: var(--border-strong);
+    }
+
+    .project-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #fdba74;
+      margin-bottom: 8px;
+    }
+
+    body.light .project-badge { color: var(--accent-2); }
+
+    .project-title {
+      font-size: 17px;
+      font-weight: 750;
+      margin-bottom: 8px;
+    }
+
+    .project-desc {
+      font-size: 13.8px;
+      color: var(--text-muted);
+    }
+
+    /* Filterable Skills Matrix */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-chip);
+      color: var(--text-muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: rgba(249, 115, 22, 0.16);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .skill-group {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .skill-group.hidden { display: none; }
+
+    .skill-group h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      font-size: 12.8px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Education */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .edu-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .edu-gpa {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .edu-degree {
+      font-size: 16.5px;
+      font-weight: 750;
+      margin-bottom: 4px;
+    }
+
+    .edu-school {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Minimal Footer */
+    .footer-note {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 52px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .skills-grid, .edu-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>Raunack Sharma</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" title="Toggle theme">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- SPLIT EXECUTIVE HERO -->
+    <section class="hero" style="margin-top: 0;">
+      <div class="hero-card">
+        <h1>Raunack Sharma</h1>
+        <div class="hero-sub">HR &amp; Workforce Data Analyst &middot; OPS Brio Co-Builder &middot; M.S. Applied Math</div>
+        <p>
+          By day, I pair applied math with HRIS and AI-assisted automation to keep teams sharp. By weekend,
+          I&rsquo;m chasing the sweet-spot sound off my cricket bat&mdash;or trading city noise for alpine trails,
+          making Mother Nature stand still and say cheese through my camera lens.
+        </p>
+        <div class="hero-cta">
+          <a href="https://www.linkedin.com/in/raunack-sharma12/" target="_blank" rel="noopener noreferrer" class="btn-primary icon-action" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+          </a>
+          <a href="https://github.com/RaunackSharma" target="_blank" rel="noopener noreferrer" class="btn-secondary icon-action" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+            </svg>
+          </a>
+          <button class="btn-secondary icon-action" type="button" onclick="copyText('raunack.sharma12@gmail.com', this)" aria-label="Copy Email Address" title="Copy email: raunack.sharma12@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <span class="copy-tooltip">Copied!</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-card snapshot">
+        <div class="metric-grid">
+          <div class="metric">
+            <div class="metric-val">5+ yrs</div>
+            <div class="metric-lbl">HRIS, Staffing &amp; Analytics</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">200&ndash;300</div>
+            <div class="metric-lbl">DSP Employees Analyzed Daily</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">5 KPIs</div>
+            <div class="metric-lbl">Live Tableau Dashboards</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">3.83 / 4</div>
+            <div class="metric-lbl">M.S. GPA</div>
+          </div>
+        </div>
+
+        <div class="spotlight-box">
+          <div class="spotlight-label">Currently Building</div>
+          <div class="spotlight-title">OPS Brio &mdash; Amazon DSP Platform</div>
+          <div class="spotlight-desc">
+            Multi-module operations platform turning real-time portal feeds into fast, role-ready workflows
+            with Claude-assisted extraction and clean UI surfaces.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE TIMELINE -->
+    <section id="experience">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Where I&rsquo;ve Operated</div>
+          <h2>Experience</h2>
+        </div>
+        <button class="icon-btn" type="button" id="toggleAllExp">Collapse All</button>
+      </div>
+
+      <div class="timeline">
+        <article class="exp-card">
+          <div class="exp-header" onclick="toggleExp(this)">
+            <div>
+              <div class="exp-company">Reva Logistics, Inc.</div>
+              <div class="exp-role">
+                <span>HR Analyst</span>
+                <span class="present-badge"><span class="present-dot" aria-hidden="true"></span>Dec 2022 &ndash; present</span>
+              </div>
+            </div>
+            <div class="exp-meta">
+              <div>Monmouth Junction, NJ</div>
+              <span class="exp-toggle">Hide details</span>
+            </div>
+          </div>
+          <div class="exp-body">
+            <p class="exp-summary">
+              Driving HRIS workflows, workforce analytics, and Claude-assisted operational reporting for 200&ndash;300 DSP employees.
+            </p>
+            <ul class="exp-highlights">
+              <li><strong>AI &amp; Analytics:</strong> Automated daily scheduling feeds, Tableau KPI scorecards, and Python/SQL reconciliation.</li>
+              <li><strong>Payroll &amp; Compliance:</strong> Managed ADP Workforce Now administration, 401(k) rollout, and QuickBooks reporting.</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">Claude (LLM)</span>
+              <span class="tag">SQL &amp; Python</span>
+              <span class="tag">Tableau</span>
+              <span class="tag">ADP Workforce Now</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-card">
+          <div class="exp-header" onclick="toggleExp(this)">
+            <div>
+              <div class="exp-company">Jomsom Staffing Services</div>
+              <div class="exp-role">
+                <span>Regional Account Manager</span>
+                <span class="present-badge"><span class="present-dot" aria-hidden="true"></span>Mar 2022 &ndash; present</span>
+              </div>
+            </div>
+            <span class="exp-toggle">Hide details</span>
+          </div>
+          <div class="exp-body">
+            <p class="exp-summary">
+              Leading the Monmouth Junction branch with a focus on local operations, compliance, and client/candidate partnerships.
+            </p>
+            <ul class="exp-highlights">
+              <li><strong>Branch &amp; Partnerships:</strong> Scaling dependable staffing, HR, and logistics solutions across the region.</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">Account Leadership</span>
+              <span class="tag">Branch Ops</span>
+              <span class="tag">Compliance</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-card">
+          <div class="exp-header" onclick="toggleExp(this)">
+            <div>
+              <div class="exp-company">IM Practices, Inc. (Franchise of Jomsom Staffing Services)</div>
+              <div class="exp-role">Junior Project Manager</div>
+            </div>
+            <div class="exp-meta">
+              <div>Monmouth Junction, NJ &middot; Jul 2021 &ndash; Mar 2022</div>
+              <span class="exp-toggle">Hide details</span>
+            </div>
+          </div>
+          <div class="exp-body">
+            <p class="exp-summary">
+              Supported multi-state franchise lifecycle operations, payroll validation, and automated reporting pipelines.
+            </p>
+            <ul class="exp-highlights">
+              <li><strong>Data &amp; Reconciliation:</strong> Streamlined SQL/Python reporting, AR/AP audits in QuickBooks, and onboarding SOPs.</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">SQL &amp; Python</span>
+              <span class="tag">QuickBooks</span>
+              <span class="tag">Excel &amp; Access</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-card collapsed">
+          <div class="exp-header" onclick="toggleExp(this)">
+            <div>
+              <div class="exp-company">Home Builders Association SWLA</div>
+              <div class="exp-role">Intern</div>
+            </div>
+            <div class="exp-meta">
+              <div>Lake Charles, LA &middot; Feb 2020 &ndash; Mar 2020</div>
+              <span class="exp-toggle">Show details</span>
+            </div>
+          </div>
+          <div class="exp-body">
+            <p class="exp-summary">
+              Coordinated exhibitor registrations and fee tracking for 300+ builders at the 2020 SWLA Home Show.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TECHNICAL PROJECTS -->
+    <section id="projects">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Selected Work</div>
+          <h2>Projects</h2>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card featured">
+          <div>
+            <div class="project-badge">Featured &middot; In Progress</div>
+            <div class="project-title">OPS Brio &mdash; Amazon DSP Platform</div>
+            <p class="project-desc">
+              Co-built multi-module operations platform across 6&ndash;7 DSP clients, combining Claude-assisted
+              portal extraction with streamlined UI workflows to cut manual effort by ~60%.
+            </p>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Claude (LLM)</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">UI Design</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-badge">Data Analysis</div>
+            <div class="project-title">ASICS Referral Campaign</div>
+            <p class="project-desc">
+              Benchmarked referral vs. non-referral orders across four markets using lookups and PivotTables
+              (&euro;45.36 vs. &euro;45.42 average order value).
+            </p>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Excel</span>
+            <span class="tag">PivotTables</span>
+            <span class="tag">Lookups</span>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <div class="project-badge">Data Analysis</div>
+            <div class="project-title">SF BART Daily Exits</div>
+            <p class="project-desc">
+              Synthesized ~24.58M station exits across 18,250 records (2021), highlighting Yellow Line share
+              (~79%) through clean line and date grouping.
+            </p>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Feature Engineering</span>
+            <span class="tag">Aggregation</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE FILTERABLE SKILLS -->
+    <section id="skills">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Core Toolkit</div>
+          <h2>Skills</h2>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter skills">
+          <button class="filter-btn active" type="button" data-filter="all">All</button>
+          <button class="filter-btn" type="button" data-filter="ai">AI &amp; LLM</button>
+          <button class="filter-btn" type="button" data-filter="data">Data &amp; BI</button>
+          <button class="filter-btn" type="button" data-filter="hris">HRIS &amp; Systems</button>
+          <button class="filter-btn" type="button" data-filter="dev">Dev &amp; Languages</button>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group" data-cat="ai">
+          <h3>AI &amp; LLM</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Claude (Anthropic)</span>
+            <span class="skill-pill">Prompt Engineering</span>
+            <span class="skill-pill">Token Optimization</span>
+            <span class="skill-pill">Automated Extraction</span>
+          </div>
+        </div>
+
+        <div class="skill-group" data-cat="data">
+          <h3>Data, Analytics &amp; BI</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">SQL</span>
+            <span class="skill-pill">Python (Pandas)</span>
+            <span class="skill-pill">R</span>
+            <span class="skill-pill">Tableau</span>
+            <span class="skill-pill">Excel</span>
+          </div>
+        </div>
+
+        <div class="skill-group" data-cat="hris">
+          <h3>HRIS &amp; Systems</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">ADP Workforce Now</span>
+            <span class="skill-pill">ADP MyKPlan</span>
+            <span class="skill-pill">Madison Resources</span>
+            <span class="skill-pill">Ease</span>
+            <span class="skill-pill">Next Wave Payroll</span>
+            <span class="skill-pill">QuickBooks</span>
+          </div>
+        </div>
+
+        <div class="skill-group" data-cat="dev">
+          <h3>Dev Tools &amp; Languages</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Git &amp; GitHub</span>
+            <span class="skill-pill">UI Design</span>
+            <span class="skill-pill">English</span>
+            <span class="skill-pill">Nepali</span>
+            <span class="skill-pill">Hindi</span>
+            <span class="skill-pill">Punjabi</span>
+            <span class="skill-pill">Urdu</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Academic Background</div>
+          <h2>Education</h2>
+        </div>
+      </div>
+
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-gpa">GPA 3.83 / 4.0</div>
+          <div class="edu-degree">Master of Computation and Applied Mathematics</div>
+          <div class="edu-school">Harrisburg University of Science and Technology &middot; Aug 2024</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-gpa">GPA 3.4 / 4.0</div>
+          <div class="edu-degree">Bachelor of Science in Management</div>
+          <div class="edu-school">McNeese State University &middot; HR Concentration, Entrepreneurship Minor &middot; May 2021</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">Raunack Sharma &middot; New Jersey</div>
+  </main>
+
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      themeToggle.textContent = document.body.classList.contains('light') ? 'Dark Mode' : 'Light Mode';
+    });
+
+    // Experience expand/collapse
+    function toggleExp(headerEl) {
+      const card = headerEl.closest('.exp-card');
+      card.classList.toggle('collapsed');
+      const label = card.querySelector('.exp-toggle');
+      if (label) {
+        label.textContent = card.classList.contains('collapsed') ? 'Show details' : 'Hide details';
+      }
+    }
+
+    // Expand / Collapse All toggle
+    const toggleAllBtn = document.getElementById('toggleAllExp');
+    let allCollapsed = false;
+    toggleAllBtn.addEventListener('click', () => {
+      allCollapsed = !allCollapsed;
+      document.querySelectorAll('.exp-card').forEach(card => {
+        card.classList.toggle('collapsed', allCollapsed);
+        const label = card.querySelector('.exp-toggle');
+        if (label) label.textContent = allCollapsed ? 'Show details' : 'Hide details';
+      });
+      toggleAllBtn.textContent = allCollapsed ? 'Expand All' : 'Collapse All';
+    });
+
+    // Skills filter tabs
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const skillGroups = document.querySelectorAll('.skill-group');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.filter;
+        skillGroups.forEach(group => {
+          group.classList.toggle('hidden', cat !== 'all' && group.dataset.cat !== cat);
+        });
+      });
+    });
+
+    // Copy email helper
+    function copyText(text, btn) {
+      const showCopied = () => {
+        btn.classList.add('copied');
+        setTimeout(() => { btn.classList.remove('copied'); }, 1600);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopied).catch(() => {
+          fallbackCopy(text);
+          showCopied();
+        });
+      } else {
+        fallbackCopy(text);
+        showCopied();
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  </script>
+</body>
+</html>
